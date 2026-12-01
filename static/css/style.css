@@ -132,3 +132,19 @@ h3{font-size:1.25rem;margin:0 0 .4rem}
   .site-header .wrap{position:relative;flex-wrap:wrap}
   h1{font-size:1.9rem}
 }
+
+/* Mobile en mode paysage : éviter l'empilement sur 1 colonne qui force un
+   scroll inutile sur un écran court. On rétablit 2 colonnes dès qu'il y a
+   assez de largeur, et on resserre les hauteurs pour tenir dans la vue. */
+@media (orientation: landscape) and (max-height:500px) and (min-width:650px){
+  .hero{padding:28px 0}
+  .hero-grid,.offers-grid,.place-grid,.offer-hero,.cta-final-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .hero-image img{aspect-ratio:16/9}
+  .place{padding:28px 0}
+  .offers{padding:24px 0}
+  .blog-teaser{padding:32px 0}
+  .cta-final{padding:28px 0}
+  h1{font-size:1.8rem}
+  .lede{font-size:1rem}
+  .main-nav{top:56px}
+}
