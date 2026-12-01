@@ -32,7 +32,7 @@ h3{font-size:1.25rem;margin:0 0 .4rem}
 .site-header{background:var(--green);padding:14px 0}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{color:#fff;font-family:Georgia,serif;font-size:1.3rem;font-weight:600;display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:8px 14px}
-.logo img{height:40px;width:auto;border-radius:0}
+.logo img{height:64px;width:auto;border-radius:0}
 .main-nav{display:flex;align-items:center;gap:22px}
 .main-nav a{color:#f1ece0;font-weight:500}
 .main-nav a:hover{color:var(--yellow)}
