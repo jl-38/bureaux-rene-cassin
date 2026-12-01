@@ -1,0 +1,45 @@
+{{ $type := .type }}
+{{ $cta := .cta }}
+<form class="card-form" action="{{ .formEndpoint }}" method="POST">
+  <input type="hidden" name="_subject" value="Nouvelle demande – Bureaux René Cassin ({{ $type }})">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="{{ .nextURL }}">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="Demande" value="{{ $type }}">
+  <div class="field">
+    <label for="nom-{{ $type }}">Nom et prénom *</label>
+    <input required id="nom-{{ $type }}" type="text" name="Nom et prénom">
+  </div>
+  <div class="field">
+    <label for="email-{{ $type }}">E-mail *</label>
+    <input required id="email-{{ $type }}" type="email" name="E-mail">
+  </div>
+  <div class="field">
+    <label for="tel-{{ $type }}">Téléphone</label>
+    <input id="tel-{{ $type }}" type="tel" name="Téléphone">
+  </div>
+  {{ if eq $type "reservation" }}
+  <div class="field">
+    <label for="creneau-{{ $type }}">Date et créneau souhaités *</label>
+    <input required id="creneau-{{ $type }}" type="text" name="Créneau souhaité" placeholder="ex. mardi 9 décembre, 14h–16h">
+  </div>
+  <div class="field">
+    <label for="personnes-{{ $type }}">Nombre de personnes</label>
+    <select id="personnes-{{ $type }}" name="Nombre de personnes">
+      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+    </select>
+  </div>
+  {{ else }}
+  <div class="field">
+    <label for="date-{{ $type }}">Date souhaitée pour la visite</label>
+    <input id="date-{{ $type }}" type="text" name="Date souhaitée" placeholder="ex. jeudi 11 décembre, matin">
+  </div>
+  {{ end }}
+  <div class="field">
+    <label for="message-{{ $type }}">Message (optionnel)</label>
+    <textarea id="message-{{ $type }}" name="Message" rows="4"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">{{ $cta }}</button>
+  <p class="form-note">Réponse sous 24&nbsp;h ouvrées. Aucune réservation n'est confirmée avant notre retour par e-mail ou téléphone.</p>
+</form>

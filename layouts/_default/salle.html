@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="wrap" style="padding-top:48px">
+  <p class="eyebrow">Salle de réunion · Saint-Égrève</p>
+  <div class="offer-hero">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Params.description }}</p>
+      <div class="offer-stats">
+        <div class="stat"><strong>5 pers.</strong>capacité maximum</div>
+        <div class="stat"><strong>dès 20 € HT</strong>par heure</div>
+        <div class="stat"><strong>Sans engagement</strong>ni abonnement</div>
+      </div>
+      <a class="btn btn-primary" href="#reservation">Demander un créneau</a>
+    </div>
+    <div>
+      <img src="{{ "images/salle-reunion.jpg" | relURL }}" alt="Salle de réunion pour 5 personnes à Saint-Égrève" loading="eager">
+    </div>
+  </div>
+
+  <h2>Tarifs</h2>
+  <table class="tariff-table">
+    <tr><th>Durée</th><th>Tarif HT</th></tr>
+    <tr><td>À l'heure</td><td>20 € HT</td></tr>
+    <tr><td>Demi-journée (4 h)</td><td>50 € HT</td></tr>
+    <tr><td>Journée (8 h, de 8 h à 18 h)</td><td>90 € HT</td></tr>
+  </table>
+  <p class="form-note">Tarifs charges comprises, hors taxes. Conditions et horaires précis confirmés à la réservation.</p>
+
+  {{ .Content }}
+
+  <h2 id="reservation">Demandez un créneau</h2>
+  <p>Indiquez la date et la durée souhaitées : nous vous confirmons la disponibilité par e-mail ou téléphone sous 24 h ouvrées.</p>
+  {{ partial "form-contact.html" (dict "type" "reservation" "cta" "Envoyer la demande de réservation" "formEndpoint" .Site.Params.formEndpoint "nextURL" (printf "%smerci/" .Site.BaseURL)) }}
+</section>
+{{ end }}

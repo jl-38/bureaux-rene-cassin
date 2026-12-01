@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+<link rel="icon" href="{{ "images/favicon.svg" | relURL }}" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ with .Params.image }}{{ . | absURL }}{{ else }}{{ "images/facade.jpg" | absURL }}{{ end }}">
+<meta property="og:locale" content="fr_FR">
+{{ if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Bureaux René Cassin",
+  "description": "Location d'un bureau privatif de 20 m2 au mois et d'une salle de reunion a l'heure a Saint-Egreve, pres de Grenoble.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "27 rue René Cassin",
+    "postalCode": "38120",
+    "addressLocality": "Saint-Égrève",
+    "addressCountry": "FR"
+  },
+  "telephone": "{{ .Site.Params.phone }}",
+  "url": "{{ .Site.BaseURL }}"
+}
+</script>
+{{ end }}

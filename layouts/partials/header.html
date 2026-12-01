@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="{{ "/" | relURL }}">Bureaux René Cassin</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-burger" aria-label="Ouvrir le menu">☰</label>
+    <nav class="main-nav">
+      <a href="{{ "/location-bureau-20m-2/" | relURL }}">Le bureau</a>
+      <a href="{{ "/location-salle-de-reunion/" | relURL }}">La salle de réunion</a>
+      <a href="{{ "/blog/" | relURL }}">Blog</a>
+      <a href="{{ "/acces-contact/" | relURL }}">Accès &amp; contact</a>
+      <a class="btn btn-ghost" href="tel:{{ .Site.Params.phone }}">{{ .Site.Params.phoneDisplay }}</a>
+    </nav>
+  </div>
+</header>

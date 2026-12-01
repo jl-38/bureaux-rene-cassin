@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="page-header wrap">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}<p class="lede">{{ . }}</p>{{ end }}
+</section>
+<section class="wrap blog-index-grid">
+  {{ range .Pages.ByDate.Reverse }}
+  <a class="blog-card" href="{{ .RelPermalink }}">
+    <p class="blog-date">{{ .Date | time.Format ":date_long" }}</p>
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Params.description }}</p>
+  </a>
+  {{ end }}
+</section>
+{{ end }}

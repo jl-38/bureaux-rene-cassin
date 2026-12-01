@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="wrap" style="padding-top:48px">
+  <p class="eyebrow">Bureau privatif · Saint-Égrève</p>
+  <div class="offer-hero">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Params.description }}</p>
+      <div class="offer-stats">
+        <div class="stat"><strong>20 m²</strong>surface</div>
+        <div class="stat"><strong>1 à 3</strong>postes de travail</div>
+        <div class="stat"><strong>580 € HT</strong>par mois, charges comprises</div>
+      </div>
+      <a class="btn btn-primary" href="#visite">Demander une visite</a>
+    </div>
+    <div>
+      <img src="{{ "images/bureau-20m2.jpg" | relURL }}" alt="Bureau privatif de 20 m² à Saint-Égrève" loading="eager">
+    </div>
+  </div>
+
+  {{ .Content }}
+
+  <h2 id="visite">Réservez votre visite</h2>
+  <p>Une visite d'une dizaine de minutes suffit pour découvrir le bureau, les équipements et le quartier. Disponibilité immédiate.</p>
+  {{ partial "form-contact.html" (dict "type" "visite" "cta" "Envoyer la demande de visite" "formEndpoint" .Site.Params.formEndpoint "nextURL" (printf "%smerci/" .Site.BaseURL)) }}
+</section>
+{{ end }}

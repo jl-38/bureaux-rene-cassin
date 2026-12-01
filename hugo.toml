@@ -1,0 +1,21 @@
+baseURL = "https://www.location-bureau-saint-egreve.fr/"
+locale = "fr-FR"
+title = "Bureaux René Cassin — Saint-Égrève"
+removePathAccents = true
+paginate = 10
+copyright = "Bureaux René Cassin"
+enableRobotsTXT = true
+
+[params]
+  description = "Location d'un bureau privatif de 20 m² au mois et d'une salle de réunion à l'heure, à Saint-Égrève, à 5 minutes de Grenoble."
+  phone = "+33681399310"
+  phoneDisplay = "+33 6 81 39 93 10"
+  address = "27 rue René Cassin, 38120 Saint-Égrève"
+  formEndpoint = "https://formsubmit.co/j.lambert@adnovae.com"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]

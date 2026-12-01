@@ -1,0 +1,90 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Bureaux René Cassin · Saint-Égrève</p>
+      <h1>Votre bureau privatif ou votre salle de réunion, à 5 minutes de Grenoble.</h1>
+      <p class="lede">Un bureau équipé de 20 m² pour 1 à 3 personnes, au mois. Une salle de réunion jusqu'à 5 personnes, à l'heure. Parking gratuit sur place, disponibilité immédiate.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{{ "/location-bureau-20m-2/" | relURL }}">Découvrir le bureau</a>
+        <a class="btn btn-secondary" href="{{ "/location-salle-de-reunion/" | relURL }}">Voir la salle et les tarifs</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="{{ "images/facade.jpg" | relURL }}" alt="Façade des Bureaux René Cassin à Saint-Égrève" width="1024" height="742" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="offers">
+  <div class="wrap offers-grid">
+    <article class="offer-card">
+      <img src="{{ "images/bureau-20m2.jpg" | relURL }}" alt="Bureau privatif de 20 m² équipé" loading="lazy">
+      <div class="offer-body">
+        <p class="offer-tag">Au mois</p>
+        <h2>Le bureau</h2>
+        <p class="offer-specs">20 m² · 1 à 3 postes · <strong>580&nbsp;€ HT / mois</strong>, charges comprises</p>
+        <p>Un bureau fermé et climatisé, Wi-Fi et réseau filaire, parking gratuit. Idéal pour un indépendant, un consultant ou une petite équipe.</p>
+        <a class="btn btn-primary" href="{{ "/location-bureau-20m-2/" | relURL }}">Découvrir le bureau</a>
+      </div>
+    </article>
+    <article class="offer-card">
+      <img src="{{ "images/salle-reunion.jpg" | relURL }}" alt="Salle de réunion pour 5 personnes" loading="lazy">
+      <div class="offer-body">
+        <p class="offer-tag">À la demande</p>
+        <h2>La salle de réunion</h2>
+        <p class="offer-specs">Jusqu'à 5 personnes · <strong>dès 20&nbsp;€ HT / heure</strong></p>
+        <p>Écran, caméra HD, Wi-Fi et climatisation. Parfaite pour un rendez-vous client, un entretien ou une petite réunion d'équipe.</p>
+        <a class="btn btn-primary" href="{{ "/location-salle-de-reunion/" | relURL }}">Voir la salle et les tarifs</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="place">
+  <div class="wrap place-grid">
+    <div class="place-image">
+      <img src="{{ "images/bureau-salle-ambiance.jpg" | relURL }}" alt="Ambiance des Bureaux René Cassin" loading="lazy">
+    </div>
+    <div class="place-text">
+      <h2>Un lieu calme, au nord de Grenoble</h2>
+      <p>Les Bureaux René Cassin sont situés dans le quartier Prédieu-Fiancey à Saint-Égrève, à deux pas de la sortie d'autoroute A48 « But / Zone commerciale ». Vous évitez le centre de Grenoble et vos visiteurs se garent gratuitement devant la porte.</p>
+      <ul class="check-list">
+        <li>Sortie A48 « But / Zone commerciale » — environ 2 minutes</li>
+        <li>Grenoble centre — environ 5 minutes</li>
+        <li>Bus ligne 22, arrêt Cap des H'</li>
+        <li>Parking gratuit sur place</li>
+      </ul>
+      <a class="link-arrow" href="{{ "/acces-contact/" | relURL }}">Voir l'adresse et l'accès →</a>
+    </div>
+  </div>
+</section>
+
+<section class="blog-teaser">
+  <div class="wrap">
+    <h2>Conseils pour votre espace de travail</h2>
+    <div class="blog-grid">
+      {{ range first 3 (where .Site.RegularPages "Section" "blog") }}
+      <a class="blog-card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Params.description }}</p>
+      </a>
+      {{ end }}
+    </div>
+    <a class="link-arrow" href="{{ "/blog/" | relURL }}">Tous les articles →</a>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap cta-final-grid">
+    <div>
+      <h2>Envie de visiter ou de réserver ?</h2>
+      <p>Bureau au mois ou salle à l'heure : écrivez-nous la date et le besoin, réponse sous 24 h ouvrées.</p>
+    </div>
+    <div class="cta-final-actions">
+      <a class="btn btn-primary" href="{{ "/location-bureau-20m-2/#visite" | relURL }}">Organiser une visite du bureau</a>
+      <a class="btn btn-secondary" href="{{ "/location-salle-de-reunion/#reservation" | relURL }}">Demander un créneau pour la salle</a>
+    </div>
+  </div>
+</section>
+{{ end }}
