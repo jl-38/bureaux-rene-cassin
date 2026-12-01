@@ -18,7 +18,7 @@ Le site généré est dans `public/` (non versionné).
 
 ## Déploiement
 
-Le workflow `.github/workflows/hugo.yml` construit et publie automatiquement le site sur GitHub Pages à chaque push sur `main`.
+Le workflow `.github/workflows/hugo.yml` construit et publie automatiquement le site sur GitHub Pages à chaque push sur `main`. **Pas encore poussé sur GitHub** (jeton initial sans scope `workflow`) : une fois un jeton avec ce scope disponible, `git add .github && git commit -m "Ajout du workflow GitHub Pages" && git push`.
 
 Côté GitHub (une fois le dépôt créé) :
 1. Settings → Pages → Source : "GitHub Actions".
